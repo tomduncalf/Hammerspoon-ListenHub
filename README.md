@@ -10,27 +10,27 @@ This Spoon switches Sonnox ListenHub inputs with Hammerspoon hotkeys.
 
 ## Install
 
-Clone or copy this repo directly into:
+Copy or clone `ListenHub.spoon` into:
 
 ```text
 ~/.hammerspoon/Spoons/ListenHub.spoon
 ```
 
-Then add this to your `~/.hammerspoon/init.lua`:
+Then add this to your `~/.hammerspoon/init.lua` and reload Hammerspoon:
 
 ```lua
 hs.loadSpoon("ListenHub")
 spoon.ListenHub:bindHotkeys()
 ```
 
-## Default Hotkeys
+## Configure
+
+`spoon.ListenHub:bindHotkeys()` with no arguments binds the default shortcuts:
 
 - `cmd` + `alt` + `1` -> `System`
 - `cmd` + `alt` + `2` -> `DAW 1-2`
 - `cmd` + `alt` + `3` -> `DAW 3-4`
 - `cmd` + `alt` + `/` -> toggle `System` / `DAW 1-2`
-
-## Custom Hotkeys
 
 You can override any subset of the defaults:
 
@@ -43,28 +43,26 @@ spoon.ListenHub:bindHotkeys({
 
 Unspecified actions keep their default bindings.
 
-## Package for Sharing
+Supported mapping keys:
 
-Build a zip you can attach to a release or send directly:
+- `system`
+- `daw1`
+- `daw34`
+- `toggle`
 
-```sh
-sh package.sh
-```
+## Use
 
-That creates:
+With the defaults installed:
 
-```text
-dist/ListenHub.spoon.zip
-```
-
-Recipients should unzip it so they end up with:
-
-```text
-~/.hammerspoon/Spoons/ListenHub.spoon/init.lua
-```
+- Press `cmd` + `alt` + `1` to switch ListenHub to `System`.
+- Press `cmd` + `alt` + `2` to switch ListenHub to `DAW 1-2`.
+- Press `cmd` + `alt` + `3` to switch ListenHub to `DAW 3-4`.
+- Press `cmd` + `alt` + `/` to toggle between `System` and `DAW 1-2`.
 
 ## Notes
 
 - `System` and `DAW 1-2` use fixed ListenHub menu indices for speed.
 - If direct index selection fails, the Spoon falls back to matching the menu item text.
 - The first toggle after a reload assumes ListenHub is currently on `System`.
+
+Development and packaging notes live in `DEVELOPMENT.md`.
